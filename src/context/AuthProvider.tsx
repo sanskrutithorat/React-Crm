@@ -4,8 +4,7 @@ import { useCookies } from 'react-cookie';
 const AuthContext = createContext<any>({});
 
 export const AuthProvider = ({ children }: any) => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [cookies, setCookie, removeCookie] = useCookies([
+  const [cookies] = useCookies([
     'access_token',
     'refresh_token',
   ]);

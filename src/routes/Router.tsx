@@ -1,19 +1,19 @@
-// import RequireAuth from "@/common/RequireAuth";
+import RequireAuth from "@/common/RequireAuth";
 import BlankLayout from "../layout/BlankLayout";
 import FullLayout from "../layout/FullLayout";
 import Login from "../views/auth/Login";
 import Customers from "../views/Customer/Customer";
 import Dashboard from "../views/dashboard/Dashboard";
-// import CheckForAuth from "@/common/CheckForAuth";
+import CheckForAuth from "@/common/CheckForAuth";
 
 
 const routes = [
     {
         path: "/",
         element:
-            // <RequireAuth>
+            <RequireAuth>
                 <FullLayout />
-            // </RequireAuth>
+             </RequireAuth>
             , 
         children: [
             { index: true, element: <Dashboard /> },
@@ -52,7 +52,7 @@ const routes = [
         children: [
             {
                 path: "login", element:
-                    // <CheckForAuth>
+                    <CheckForAuth>
                         <Login />
                     // </CheckForAuth>
             },

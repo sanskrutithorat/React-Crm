@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useCookies } from "react-cookie";
+
 import {
   Button,
   Card,
@@ -11,24 +13,54 @@ import {
   Label,
 } from "reactstrap";
 
-// import "./auth.scss";
+import AuthService from "../../services/auth.service";
+import useAuth from "../../hooks/useAuth";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const navigate = useNavigate();
+  const [, setCookie] = useCookies(["access_token", "refresh_token"]);
+  const { setAuth } = useAuth();
+
+  const authService = AuthService();
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log({ email, password });
+
+    try {
+      const response = await authService().login({
+        email,
+        password,
+      });
+
+      const data = response.data;
+
+      const accessToken = data.access;
+      const refreshToken = data.refresh;
+
+      // store cookies
+      setCookie("access_token", accessToken, { path: "/" });
+      setCookie("refresh_token", refreshToken, { path: "/" });
+
+      // update auth state
+      setAuth({
+        accessToken,
+        refreshToken,
+      });
+
+      // redirect
+      navigate("/");
+    } catch (error) {
+      console.log("Login failed:", error);
+    }
   };
 
   return (
     <div className="auth-page">
-
       <Card className="auth-card">
-
         <CardBody className="auth-card-body">
-
           <CardTitle tag="h4" className="auth-title">
             Welcome back
           </CardTitle>
@@ -38,38 +70,29 @@ const Login = () => {
           </p>
 
           <Form onSubmit={handleSubmit}>
-
-            {/* EMAIL */}
             <FormGroup className="auth-form-group">
-              <Label className="auth-label">Email</Label>
+              <Label>Email</Label>
               <Input
                 type="email"
-                placeholder="you@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="auth-input"
                 required
               />
             </FormGroup>
 
-            {/* PASSWORD */}
             <FormGroup className="auth-form-group">
-              <Label className="auth-label">Password</Label>
+              <Label>Password</Label>
               <Input
                 type="password"
-                placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="auth-input"
                 required
               />
             </FormGroup>
 
-            {/* BUTTON */}
             <Button className="auth-button" block>
               Login
             </Button>
-
           </Form>
 
           <div className="auth-footer">
@@ -77,10 +100,8 @@ const Login = () => {
               Forgot password?
             </Link>
           </div>
-
         </CardBody>
       </Card>
-
     </div>
   );
 };

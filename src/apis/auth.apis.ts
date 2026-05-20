@@ -1,6 +1,7 @@
 const AUTH_API_URLS = {
-    login: '/accounts/login/',
-    refresh_token:'/aaa'
+    login: 'api/auth/login/',
+    refresh_token:'api/auth/refresh/',
+    logout:'api/auth/logout/',
 
   };
   

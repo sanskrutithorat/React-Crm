@@ -8,15 +8,18 @@ import { BrowserRouter } from 'react-router-dom'
 import { Provider } from 'react-redux';
 import { store } from './store/store';
 import { AuthProvider } from './context/AuthProvider.tsx';
+import { CookiesProvider } from 'react-cookie';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <Provider store={store}>
-        <AuthProvider>
-         <App />
-        </AuthProvider>
-      </Provider>
+      <CookiesProvider defaultSetOptions={{ path: '/' }}>
+        <Provider store={store}>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </Provider>
+      </CookiesProvider>
     </BrowserRouter>
   </StrictMode>,
 )
