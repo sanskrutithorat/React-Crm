@@ -7,12 +7,15 @@ import "simplebar-react/dist/simplebar.min.css";
 import { BrowserRouter } from 'react-router-dom'
 import { Provider } from 'react-redux';
 import { store } from './store/store';
+import { AuthProvider } from './context/AuthProvider.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Provider store={store}>
-        <App />
+        <AuthProvider>
+         <App />
+        </AuthProvider>
       </Provider>
     </BrowserRouter>
   </StrictMode>,

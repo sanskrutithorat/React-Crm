@@ -11,58 +11,77 @@ import {
   Label,
 } from "reactstrap";
 
+// import "./auth.scss";
+
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: call auth API, then navigate to dashboard
     console.log({ email, password });
   };
 
   return (
-    <Card className="shadow-sm" style={{ width: "100%", maxWidth: 400 }}>
-      <CardBody className="p-4">
-        <CardTitle tag="h4" className="text-center mb-4">
-          Sign in
-        </CardTitle>
+    <div className="auth-page">
 
-        <Form onSubmit={handleSubmit}>
-          <FormGroup>
-            <Label for="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="you@company.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </FormGroup>
+      <Card className="auth-card">
 
-          <FormGroup>
-            <Label for="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </FormGroup>
+        <CardBody className="auth-card-body">
 
-          <Button color="primary" block className="mt-3">
-            Login
-          </Button>
-        </Form>
+          <CardTitle tag="h4" className="auth-title">
+            Welcome back
+          </CardTitle>
 
-        <p className="text-center text-muted small mt-3 mb-0">
-          <Link to="/auth/reset-password">Forgot password?</Link>
-        </p>
-      </CardBody>
-    </Card>
+          <p className="auth-subtitle">
+            Sign in to continue to your dashboard
+          </p>
+
+          <Form onSubmit={handleSubmit}>
+
+            {/* EMAIL */}
+            <FormGroup className="auth-form-group">
+              <Label className="auth-label">Email</Label>
+              <Input
+                type="email"
+                placeholder="you@company.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="auth-input"
+                required
+              />
+            </FormGroup>
+
+            {/* PASSWORD */}
+            <FormGroup className="auth-form-group">
+              <Label className="auth-label">Password</Label>
+              <Input
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="auth-input"
+                required
+              />
+            </FormGroup>
+
+            {/* BUTTON */}
+            <Button className="auth-button" block>
+              Login
+            </Button>
+
+          </Form>
+
+          <div className="auth-footer">
+            <Link to="/auth/reset-password">
+              Forgot password?
+            </Link>
+          </div>
+
+        </CardBody>
+      </Card>
+
+    </div>
   );
 };
 
