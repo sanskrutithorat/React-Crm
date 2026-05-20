@@ -1,0 +1,100 @@
+@import "./variables";
+@import "./mixins";
+
+/* =========================
+   LAYOUT
+========================= */
+
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+
+  font-family: $font-family-base;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  background: $color-sidebar-bg;
+  color: $color-text-primary;
+
+  overflow: hidden;
+
+  transition: width $sidebar-transition;
+}
+
+.sidebar.open {
+  width: $sidebar-width-open;
+}
+
+.sidebar.closed {
+  width: $sidebar-width-closed;
+}
+
+/* =========================
+   RIGHT SECTION
+========================= */
+
+.right-section {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  height: $header-height;
+
+  background: $color-header-bg;
+
+  display: flex;
+  align-items: center;
+
+  gap: $spacing-lg;
+
+  padding: 0 $spacing-xl;
+
+  border-bottom: 1px solid $color-border;
+}
+
+.header button {
+  background: $color-button-bg;
+  color: $color-text-primary;
+
+  border: none;
+
+  padding: $spacing-sm $spacing-md;
+
+  border-radius: $radius-md;
+
+  cursor: pointer;
+
+  transition: $sidebar-transition;
+}
+
+.header button:hover {
+  background: $color-button-hover;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+  flex: 1;
+
+  overflow-y: auto;
+
+  padding: $spacing-xl;
+
+  background: $color-content-bg;
+}
