@@ -11,40 +11,36 @@ const AuthService = () => {
   const axiosPrivate = useAxiosPrivate();
   const axios = useAxios();
 
-  const services = () => {
-    return {
-      // ======================
-      // LOGIN (PUBLIC)
-      // ======================
-      login: async (data: any) => {
-        return await axios.post(`${AUTH_API_URLS.login}`, data);
-      },
+  return {
+    // ======================
+    // LOGIN (PUBLIC)
+    // ======================
+    login: async (data: any) => {
+      return await axios.post(`${AUTH_API_URLS.login}`, data);
+    },
 
-      // ======================
-      // REFRESH TOKEN (PUBLIC)
-      // ======================
-      refreshToken: async (refreshToken: string) => {
-        return await axios.post(
-          `${AUTH_API_URLS.refresh_token}`,
-          {},
-          {
-            headers: {
-              Authorization: `Bearer ${refreshToken}`,
-            },
-          }
-        );
-      },
+    // ======================
+    // REFRESH TOKEN (PUBLIC)
+    // ======================
+    refreshToken: async (refreshToken: string) => {
+      return await axios.post(
+        `${AUTH_API_URLS.refresh_token}`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${refreshToken}`,
+          },
+        }
+      );
+    },
 
-      // ======================
-      // LOGOUT (PRIVATE)
-      // ======================
-      logout: async () => {
-        return await axiosPrivate.post(`${AUTH_API_URLS.logout}`);
-      },
-    };
+    // ======================
+    // LOGOUT (PRIVATE)
+    // ======================
+    logout: async () => {
+      return await axiosPrivate.post(`${AUTH_API_URLS.logout}`);
+    },
   };
-
-  return services;
 };
 
 export default AuthService;

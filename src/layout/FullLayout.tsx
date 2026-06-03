@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { useState } from "react";
 import Sidebar from "./sidebar/Sidebar";
+import Header from "./header/Header";
 // import ".."";
 
 const FullLayout = () => {
@@ -44,13 +45,8 @@ const FullLayout = () => {
       <div className="right-section">
 
         {/* HEADER */}
-        <header className="header">
-          <button onClick={toggleSidebar} className="menu-btn">
-            ☰
-          </button>
+        <Header toggleSidebar={toggleSidebar} />
 
-          <h2>Header</h2>
-        </header>
 
         {/* PAGE CONTENT */}
         <main className="content">

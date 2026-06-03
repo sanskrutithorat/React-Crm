@@ -30,7 +30,7 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      const response = await authService().login({
+      const response = await authService.login({
         email,
         password,
       });

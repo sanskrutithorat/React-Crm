@@ -11,9 +11,9 @@ const routes = [
     {
         path: "/",
         element:
-            <RequireAuth>
+            // <RequireAuth>
                 <FullLayout />
-             </RequireAuth>
+            //  </RequireAuth>
             , 
         children: [
             { index: true, element: <Dashboard /> },
@@ -52,9 +52,9 @@ const routes = [
         children: [
             {
                 path: "login", element:
-                    <CheckForAuth>
+                    // <CheckForAuth>
                         <Login />
-                    // </CheckForAuth>
+               // </CheckForAuth> 
             },
             // { path: "signup", element: <Signup /> },
             // { path: "reset-password", element: <ResetPassword /> },
