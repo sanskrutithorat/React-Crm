@@ -3,6 +3,7 @@ import { Nav } from "reactstrap";
 import SidebarData from "./SidebarData";
 import NavItemContainer from "./NavItemContainer";
 import NavSubMenu from "./NavMenuSub";
+import Logout from "@/views/auth/Logout";
 
 // import "./sidebar.scss";
 
@@ -56,6 +57,10 @@ const Sidebar = ({ isOpen, toggleSidebar }: any) => {
         </Nav>
 
       </SimpleBar>
+
+      <div className="sidebar-footer">
+        <Logout variant="menu" />
+      </div>
 
     </div>
   );

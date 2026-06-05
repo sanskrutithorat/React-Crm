@@ -15,14 +15,16 @@
   overflow: hidden;
 
   transition: width $sidebar-transition;
+
+  display: flex;
+  flex-direction: column;
 }
 
 /* =========================
    SIMPLEBAR
 ========================= */
-
 .sidebar-menu-height {
-  height: 100vh;
+  flex: 1;
 }
 
 /* =========================
@@ -31,7 +33,6 @@
 
 .sidebar-top {
   @include flex-between;
-
   padding: $spacing-lg;
 }
 
@@ -157,4 +158,9 @@
   margin-left: auto;
 
   font-size: $font-size-sm;
+}
+
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
 }
