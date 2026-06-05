@@ -1,8 +1,3 @@
-/*
- * Author: Metro Presort, Inc.
- * Copyright: Copyright (c) 2025 Metro Presort, Inc.
- * License: NA
- */
 import useAxiosPrivate from '../hooks/useAxioxPrivate';
 import useAxios from '../hooks/useAxios';
 import AUTH_API_URLS from '../apis/auth.apis';

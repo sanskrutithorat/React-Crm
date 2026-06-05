@@ -59,7 +59,7 @@ const Sidebar = ({ isOpen, toggleSidebar }: any) => {
       </SimpleBar>
 
       <div className="sidebar-footer">
-        <Logout variant="menu" />
+        <Logout variant="menu"  isOpen={isOpen} />
       </div>
 
     </div>
